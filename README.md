@@ -7,6 +7,8 @@ Turn a Serbian fiscal receipt into clean JSON. Give it the QR link printed on th
 - Flags refunds, advance payments, pro forma invoices, copies and training receipts.
 - No runtime dependencies. Node.js 18 or newer.
 
+Website: https://dusan0403.github.io/fiskalni-racun/
+
 ## Install
 
 ```sh

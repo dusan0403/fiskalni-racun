@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fiskalni-racun: Serbian fiscal receipt to JSON (npm library and CLI)</title>
+<meta name="description" content="fiskalni-racun is a free, open source Node.js library and CLI that turns a Serbian fiscal receipt (SUF QR link or receipt text) into JSON: store, PIB, items, total, VAT by rate and payment method.">
+<link rel="canonical" href="https://dusan0403.github.io/fiskalni-racun/">
+<meta property="og:title" content="fiskalni-racun: Serbian fiscal receipt to JSON">
+<meta property="og:description" content="Paste a QR link from a Serbian fiscal receipt, get clean JSON with items, VAT and payments.">
+<meta property="og:url" content="https://dusan0403.github.io/fiskalni-racun/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "fiskalni-racun",
+  "description": "Node.js library and CLI that fetches and parses Serbian fiscal receipts (SUF QR links or receipt text) into JSON with store, PIB, items, total, VAT by rate and payment methods.",
+  "codeRepository": "https://github.com/dusan0403/fiskalni-racun",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js 18+",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Dusan Marinic" },
+  "keywords": "Serbia, fiscal receipt, fiskalni račun, SUF, PURS, eFiskalizacija, QR code, VAT, PDV, JSON, npm, CLI"
+}
+</script>
+<style>
+  :root { --fg: #1b1f24; --muted: #57606a; --bg: #ffffff; --code: #f4f6f8; --line: #d8dee4; --accent: #0b5cad; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9da7b3; --bg: #0d1117; --code: #161b22; --line: #30363d; --accent: #58a6ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.35rem; margin: 48px 0 12px; }
+  h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+  p.lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 20px; }
+  a { color: var(--accent); }
+  pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; }
+  pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0; }
+  p code, li code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  .links a { display: inline-block; margin-right: 16px; font-weight: 600; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .compare h3 { margin-top: 0; }
+  @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+  dt { font-weight: 600; margin-top: 16px; }
+  dd { margin: 4px 0 0; color: var(--muted); }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>fiskalni-racun</h1>
+    <p class="lead">Turn a Serbian fiscal receipt into JSON. Give it the QR link from the receipt, or the receipt text, and get the store, PIB, items, total, VAT by rate and payment method.</p>
+    <p class="links">
+      <a href="https://www.npmjs.com/package/fiskalni-racun">npm</a>
+      <a href="https://github.com/dusan0403/fiskalni-racun">GitHub</a>
+      <a href="https://github.com/dusan0403/fiskalni-racun#output">Output reference</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Before and after</h2>
+    <div class="compare">
+      <div>
+        <h3>Receipt (fiskalni račun)</h3>
+<pre>============ ФИСКАЛНИ РАЧУН ============
+               112392483
+     RESTAURANT PLEASURE PARK ČAIR
+-------------ПРОМЕТ ПРОДАЈА-------------
+Назив   Цена         Кол.         Укупно
+Burito sa piletinom (Ђ)
+       650,00          1          650,00
+Grcki omlet (Ђ)
+       490,00          1          490,00
+Elixir mix 0.33l (Ђ)
+       360,00          1          360,00
+----------------------------------------
+Укупан износ:                   1.500,00
+Готовина:                       1.500,00
+========================================
+Ознака       Име      Стопа        Порез
+Ђ           О-ПДВ   20,00%        250,00
+ПФР време:          03.01.2023. 11:15:33</pre>
+      </div>
+      <div>
+        <h3>JSON from fiskalni-racun</h3>
+<pre>{
+  "merchant": {
+    "taxId": "112392483",
+    "name": "RESTAURANT PLEASURE PARK ČAIR"
+  },
+  "dateTime": "2023-01-03T10:15:33.930Z",
+  "transactionType": "sale",
+  "items": [
+    { "name": "Burito sa piletinom",
+      "quantity": 1, "unitPrice": 650,
+      "total": 650, "taxLabels": ["Ђ"] },
+    ...
+  ],
+  "total": 1500,
+  "taxes": [
+    { "label": "Ђ", "rate": 20, "amount": 250 }
+  ],
+  "payments": [
+    { "type": "cash", "amount": 1500 }
+  ]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+<pre>npm install fiskalni-racun</pre>
+    <p>Node.js 18 or newer. No runtime dependencies. MIT license.</p>
+  </section>
+
+  <section>
+    <h2>Usage</h2>
+
+    <h3>1. CLI: QR link to JSON</h3>
+<pre>npx fiskalni-racun "https://suf.purs.gov.rs/v/?vl=A1ZCTUhY..."</pre>
+    <p>Scan the QR code on any Serbian fiscal receipt, paste the link, get JSON on stdout. Quote the link.</p>
+
+    <h3>2. CLI: receipt text to JSON</h3>
+<pre>fiskalni-racun receipt.txt
+pbpaste | fiskalni-racun -</pre>
+    <p>Works with the printed receipt text in Cyrillic or Latin, for example copied from a PDF receipt.</p>
+
+    <h3>3. Library</h3>
+<pre>import { fetchReceipt, parseJournal } from "fiskalni-racun";
+
+const receipt = await fetchReceipt("https://suf.purs.gov.rs/v/?vl=...");
+console.log(receipt.merchant.name, receipt.total, receipt.taxes);
+
+const fromText = parseJournal(receiptText);</pre>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <dl>
+      <dt>Where does the data come from?</dt>
+      <dd>From the Tax Administration's receipt verification site (SUF, suf.purs.gov.rs), the same page the receipt QR code opens. It returns JSON when asked for it, and the library maps that JSON.</dd>
+      <dt>Does it read VAT (PDV) by rate?</dt>
+      <dd>Yes. The VAT table is read from the receipt journal, and each item gets the tax label that links it to its rate.</dd>
+      <dt>Does it handle refunds and pro forma invoices?</dt>
+      <dd>Yes. <code>transactionType</code> is <code>sale</code> or <code>refund</code>, and <code>invoiceType</code> is <code>normal</code>, <code>proforma</code>, <code>copy</code>, <code>training</code> or <code>advance</code>. Amounts are always positive.</dd>
+      <dt>Can it read a photo of a receipt?</dt>
+      <dd>Not directly. Scan the QR code to get the link, or run OCR first and pass the text.</dd>
+      <dt>Is the SUF JSON officially documented?</dt>
+      <dd>No. It has worked for years. If it changes, fetching fails with a clear error and text parsing keeps working.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    fiskalni-racun by Dusan Marinic. MIT license. Source on <a href="https://github.com/dusan0403/fiskalni-racun">GitHub</a>, package on <a href="https://www.npmjs.com/package/fiskalni-racun">npm</a>.
+  </footer>
+</main>
+</body>
+</html>

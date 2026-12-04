@@ -4,6 +4,14 @@
   "description": "Fetch and parse Serbian fiscal receipts (SUF QR links or receipt text) into clean JSON.",
   "license": "MIT",
   "author": "Dusan Marinic",
+  "homepage": "https://dusan0403.github.io/fiskalni-racun/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dusan0403/fiskalni-racun.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dusan0403/fiskalni-racun/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
