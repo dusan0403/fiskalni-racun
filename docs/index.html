@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fiskalni-racun: Serbian fiscal receipt to JSON (npm library and CLI)</title>
-<meta name="description" content="fiskalni-racun is a free, open source Node.js library and CLI that turns a Serbian fiscal receipt (SUF QR link or receipt text) into JSON: store, PIB, items, total, VAT by rate and payment method.">
+<meta name="description" content="Free, open source Node.js library and CLI that turns a Serbian fiscal receipt (fiskalni račun, SUF QR link or receipt text) into JSON with every item, price, VAT rate, store and PIB. For budgeting, bill splitting, price tracking and bookkeeping apps.">
 <link rel="canonical" href="https://dusan0403.github.io/fiskalni-racun/">
 <meta property="og:title" content="fiskalni-racun: Serbian fiscal receipt to JSON">
 <meta property="og:description" content="Paste a QR link from a Serbian fiscal receipt, get clean JSON with items, VAT and payments.">
@@ -60,6 +60,46 @@
       <a href="https://github.com/dusan0403/fiskalni-racun#output">Output reference</a>
     </p>
   </header>
+
+  <section>
+    <h2>The problem</h2>
+    <p>In Serbia every shop must register each sale with the Tax Administration and print a fiscal receipt (fiskalni račun) with a QR code. The QR code links to a public copy of the receipt.</p>
+    <p>That receipt is the most detailed record of a purchase you can get: every item, its price, the VAT rate, the store and its tax ID. A bank statement shows only a total and a merchant name. Serbia's open banking rules, in force since 2025, don't change that: account data goes only to licensed providers, and it never lists items.</p>
+    <p>The receipt data is public, but it sits behind the QR link as a Cyrillic printout. Every app that works with receipts ends up writing the same fragile fetching and parsing code. This library does it once.</p>
+  </section>
+
+  <section>
+    <h2>Who it's for</h2>
+    <ul>
+      <li>Developers of budgeting and personal finance apps</li>
+      <li>Bill splitting apps</li>
+      <li>Price and spending trackers</li>
+      <li>Bookkeeping tools for small businesses and sole traders</li>
+      <li>AI assistants and MCP servers that need structured purchase data</li>
+      <li>Anyone who wants their own receipts in a spreadsheet</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What you can build with it</h2>
+    <ul>
+      <li>A budget app where scanning a receipt files each item under its own category, so groceries and household goods from one store don't end up as one line.</li>
+      <li>A bill splitter that shows the restaurant receipt item by item, so each person picks what they ordered.</li>
+      <li>A price tracker that follows the price of the same product across stores and months.</li>
+      <li>A short script that turns a folder of saved receipts into a CSV for a spreadsheet or your accountant.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why this library</h2>
+    <ul>
+      <li>No runtime dependencies. Node.js 18 or newer.</li>
+      <li>VAT broken down by rate, with each item linked to its rate.</li>
+      <li>Tells refunds, advance payments, pro forma invoices, copies and training receipts apart from normal sales.</li>
+      <li>Works from the QR link (using the JSON the Tax Administration's site already serves) or from receipt text in Cyrillic or Latin.</li>
+      <li>A CLI that prints JSON, for scripts and pipes.</li>
+    </ul>
+  </section>
 
   <section>
     <h2>Before and after</h2>

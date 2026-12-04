@@ -1,7 +1,7 @@
 {
   "name": "fiskalni-racun",
-  "version": "0.1.0",
-  "description": "Fetch and parse Serbian fiscal receipts (SUF QR links or receipt text) into clean JSON.",
+  "version": "0.1.1",
+  "description": "Serbian fiscal receipt (fiskalni račun) to JSON: every item, price, VAT rate, store and PIB, from the SUF QR link or receipt text. Library and CLI.",
   "license": "MIT",
   "author": "Dusan Marinic",
   "homepage": "https://dusan0403.github.io/fiskalni-racun/",
@@ -32,14 +32,25 @@
   },
   "keywords": [
     "serbia",
-    "fiscal",
+    "serbian",
+    "srbija",
+    "serbia receipt",
+    "fiscal receipt",
     "receipt",
-    "fiskalni",
+    "receipt parser",
+    "fiskalni racun",
+    "fiskalni-racun",
     "racun",
+    "pfr",
     "suf",
     "purs",
     "efiskalizacija",
-    "qr"
+    "e-fiskalizacija",
+    "pdv",
+    "vat",
+    "qr code",
+    "json",
+    "cli"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

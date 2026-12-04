@@ -2,12 +2,39 @@
 
 Turn a Serbian fiscal receipt into clean JSON. Give it the QR link printed on the receipt, or the receipt text, and get back the store, tax ID (PIB), items, totals, VAT by rate and payment methods.
 
-- Fetches straight from the Tax Administration's verification site (SUF), using the JSON it already serves.
-- Parses the printed receipt text too, in Cyrillic or Latin, when all you have is text.
-- Flags refunds, advance payments, pro forma invoices, copies and training receipts.
-- No runtime dependencies. Node.js 18 or newer.
-
 Website: https://dusan0403.github.io/fiskalni-racun/
+
+## The problem
+
+In Serbia every shop must register each sale with the Tax Administration and print a fiscal receipt (fiskalni račun) with a QR code. The QR code links to a public copy of the receipt.
+
+That receipt is the most detailed record of a purchase you can get: every item, its price, the VAT rate, the store and its tax ID. A bank statement shows only a total and a merchant name. Serbia's open banking rules, in force since 2025, don't change that: account data goes only to licensed providers, and it never lists items.
+
+The receipt data is public, but it sits behind the QR link as a Cyrillic printout. Every app that works with receipts ends up writing the same fragile fetching and parsing code. This library does it once.
+
+## Who it's for
+
+- Developers of budgeting and personal finance apps
+- Bill splitting apps
+- Price and spending trackers
+- Bookkeeping tools for small businesses and sole traders
+- AI assistants and MCP servers that need structured purchase data
+- Anyone who wants their own receipts in a spreadsheet
+
+## What you can build with it
+
+- A budget app where scanning a receipt files each item under its own category, so groceries and household goods from one store don't end up as one line.
+- A bill splitter that shows the restaurant receipt item by item, so each person picks what they ordered.
+- A price tracker that follows the price of the same product across stores and months.
+- A short script that turns a folder of saved receipts into a CSV for a spreadsheet or your accountant.
+
+## Why this library
+
+- No runtime dependencies. Node.js 18 or newer.
+- VAT broken down by rate, with each item linked to its rate.
+- Tells refunds, advance payments, pro forma invoices, copies and training receipts apart from normal sales.
+- Works from the QR link (using the JSON the Tax Administration's site already serves) or from receipt text in Cyrillic or Latin.
+- A CLI that prints JSON, for scripts and pipes.
 
 ## Install
 
