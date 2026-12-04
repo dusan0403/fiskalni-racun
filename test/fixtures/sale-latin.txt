@@ -1,0 +1,35 @@
+============ FISKALNI RAČUN ============
+123456789
+PRIMER DOO
+1234567-Primer Prodavnica 1
+KNEZ MIHAILOVA 1
+Beograd-Stari grad
+Kasir: Kasir 1
+ESIR broj: 123/1.0
+-------------PROMET PRODAJA-------------
+Artikli
+========================================
+Naziv   Cena         Kol.         Ukupno
+JOGURT 1L (E)
+129,99 2 259,98
+JABUKE KG (E)
+149,99 0,850 127,49
+DETERDŽENT 3L (Đ)
+899,00 1 899,00
+----------------------------------------
+Ukupan iznos: 1.286,47
+Gotovina: 300,00
+Platna kartica: 986,47
+Povraćaj: 0,00
+========================================
+Oznaka Ime Stopa Porez
+E P-PDV 10,00% 35,22
+Đ O-PDV 20,00% 149,83
+----------------------------------------
+Ukupan iznos poreza: 185,05
+========================================
+PFR vreme: 15.01.2025. 09:05:00
+PFR broj računa: BBBBBBBB-BBBBBBBB-2001
+Brojač računa: 5/2001PP
+========================================
+======== KRAJ FISKALNOG RAČUNA =========
