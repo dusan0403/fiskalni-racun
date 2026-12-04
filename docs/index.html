@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fiskalni-racun: Serbian fiscal receipt to JSON (npm library and CLI)</title>
-<meta name="description" content="Free, open source Node.js library and CLI that turns a Serbian fiscal receipt (fiskalni račun, SUF QR link or receipt text) into JSON with every item, price, VAT rate, store and PIB. For budgeting, bill splitting, price tracking and bookkeeping apps.">
+<meta name="description" content="Turn a Serbian fiscal receipt (fiskalni račun: the tax-registered receipt with a QR code that every shop in Serbia must issue) into clean JSON: items, prices, VAT by rate, store and PIB. Library and CLI.">
 <link rel="canonical" href="https://dusan0403.github.io/fiskalni-racun/">
 <meta property="og:title" content="fiskalni-racun: Serbian fiscal receipt to JSON">
 <meta property="og:description" content="Paste a QR link from a Serbian fiscal receipt, get clean JSON with items, VAT and payments.">
@@ -15,7 +15,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "fiskalni-racun",
-  "description": "Node.js library and CLI that fetches and parses Serbian fiscal receipts (SUF QR links or receipt text) into JSON with store, PIB, items, total, VAT by rate and payment methods.",
+  "description": "Turn a Serbian fiscal receipt (fiskalni račun: the tax-registered receipt with a QR code that every shop in Serbia must issue) into clean JSON: items, prices, VAT by rate, store and PIB. Library and CLI.",
   "codeRepository": "https://github.com/dusan0403/fiskalni-racun",
   "programmingLanguage": "TypeScript",
   "runtimePlatform": "Node.js 18+",
@@ -53,7 +53,7 @@
 <main>
   <header>
     <h1>fiskalni-racun</h1>
-    <p class="lead">Turn a Serbian fiscal receipt into JSON. Give it the QR link from the receipt, or the receipt text, and get the store, PIB, items, total, VAT by rate and payment method.</p>
+    <p class="lead">Turn a Serbian fiscal receipt (the tax-registered receipt with a QR code that every shop in Serbia must issue) into JSON. Give it the QR link from the receipt, or the receipt text, and get the store, PIB, items, total, VAT by rate and payment method.</p>
     <p class="links">
       <a href="https://www.npmjs.com/package/fiskalni-racun">npm</a>
       <a href="https://github.com/dusan0403/fiskalni-racun">GitHub</a>
@@ -99,6 +99,14 @@
       <li>Works from the QR link (using the JSON the Tax Administration's site already serves) or from receipt text in Cyrillic or Latin.</li>
       <li>A CLI that prints JSON, for scripts and pipes.</li>
     </ul>
+  </section>
+
+  <section lang="sr-Latn">
+    <h2>Na srpskom</h2>
+    <p>fiskalni-racun pretvara fiskalni račun u JSON. Daš mu link iz QR koda sa računa ili tekst računa, a dobiješ prodavnicu, PIB, sve stavke sa cenama, PDV po stopama i način plaćanja.</p>
+    <p>Namenjen je developerima koji prave aplikacije za budžet, deljenje računa, praćenje cena ili knjigovodstvo, i svakome ko hoće svoje račune u tabeli. Radi sa ćiriličnim i latiničnim računima, prepoznaje refundacije i avanse i nema zavisnosti.</p>
+<pre>npx fiskalni-racun "https://suf.purs.gov.rs/v/?vl=..."</pre>
+    <p>Pitanja i greške: <a href="https://github.com/dusan0403/fiskalni-racun/issues">GitHub Issues</a>.</p>
   </section>
 
   <section>

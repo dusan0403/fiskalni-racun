@@ -1,6 +1,6 @@
 # fiskalni-racun
 
-Turn a Serbian fiscal receipt into clean JSON. Give it the QR link printed on the receipt, or the receipt text, and get back the store, tax ID (PIB), items, totals, VAT by rate and payment methods.
+Turn a Serbian fiscal receipt (the tax-registered receipt with a QR code that every shop in Serbia must issue) into clean JSON. Give it the QR link printed on the receipt, or the receipt text, and get back the store, tax ID (PIB), items, totals, VAT by rate and payment methods.
 
 Website: https://dusan0403.github.io/fiskalni-racun/
 
@@ -35,6 +35,18 @@ The receipt data is public, but it sits behind the QR link as a Cyrillic printou
 - Tells refunds, advance payments, pro forma invoices, copies and training receipts apart from normal sales.
 - Works from the QR link (using the JSON the Tax Administration's site already serves) or from receipt text in Cyrillic or Latin.
 - A CLI that prints JSON, for scripts and pipes.
+
+## Na srpskom
+
+fiskalni-racun pretvara fiskalni račun u JSON. Daš mu link iz QR koda sa računa ili tekst računa, a dobiješ prodavnicu, PIB, sve stavke sa cenama, PDV po stopama i način plaćanja.
+
+Namenjen je developerima koji prave aplikacije za budžet, deljenje računa, praćenje cena ili knjigovodstvo, i svakome ko hoće svoje račune u tabeli. Radi sa ćiriličnim i latiničnim računima, prepoznaje refundacije i avanse i nema zavisnosti.
+
+```sh
+npx fiskalni-racun "https://suf.purs.gov.rs/v/?vl=..."
+```
+
+Pitanja i greške: [GitHub Issues](https://github.com/dusan0403/fiskalni-racun/issues).
 
 ## Install
 
